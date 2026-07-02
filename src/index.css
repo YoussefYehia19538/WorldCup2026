@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-title: "Bebas Neue", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-bg: #0a0a1a;
+  --color-bg-card: rgba(15, 15, 35, 0.8);
+  --color-bg-glass: rgba(255, 255, 255, 0.05);
+
+  --color-neon-blue: #00b4ff;
+  --color-neon-blue-dim: #0080cc;
+  --color-gold: #d4af37;
+  --color-gold-light: #f0d060;
+  --color-surface: #111128;
+  --color-surface-light: #1a1a3e;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0c0;
+  --color-text-muted: #6060a0;
+
+  --color-win: #00ff88;
+  --color-lose: #ff4444;
+  --color-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-title {
+  font-family: var(--font-title);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-blue-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-blue);
+}
+
+/* Glass morphism utility */
+.glass {
+  background: var(--color-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+.glass-card {
+  background: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.3),
+              0 0 40px rgba(0, 180, 255, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4),
+              0 0 40px rgba(212, 175, 55, 0.15);
+}
+
+.glow-win {
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3),
+              0 0 30px rgba(0, 255, 136, 0.1);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 20px rgba(0, 180, 255, 0.5);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+/* Bracket connector lines */
+.bracket-line {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 2;
+  fill: none;
+  transition: stroke 0.5s ease, filter 0.5s ease;
+}
+
+.bracket-line.active {
+  stroke: var(--color-neon-blue);
+  filter: drop-shadow(0 0 4px rgba(0, 180, 255, 0.6));
+}
+
+/* Animated background */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes trophy-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8));
+  }
+}
+
+@keyframes particle-drift {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+@keyframes spotlight {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+.animate-trophy-glow {
+  animation: trophy-glow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-spotlight {
+  animation: spotlight 4s ease-in-out infinite;
+}
+
+/* Bracket horizontal scroll */
+.bracket-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neon-blue-dim) transparent;
+}
+
+.bracket-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.bracket-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bracket-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-neon-blue-dim);
+  border-radius: 3px;
+}
+
+.bracket-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-blue);
+}
